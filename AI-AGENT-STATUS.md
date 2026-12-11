@@ -11,12 +11,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~4390 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** devlog: add SigmaOS-debconf debconf-apt-progress and refresh agent status (2026-12-09)
-- **Working tree:** clean
+- **Last commit:** feat: dpkg-buildflags-compatible build flags query/export tool (2026-12-11)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
-- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-changelog.git
+- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-buildflags.git
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
@@ -25,17 +25,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## AI agent rules for future development
 
-Inspired by: dpkg-buildflags (dpkg)
-- Study the named open-source counterpart(s) for interface,
-  edge-case, and packaging conventions; adopt what fits SigmaOS
-  identity and record deliberate divergences in the wiki.
-- Debian counterpart: follow Debian packaging and policy
-  conventions where applicable — maintainer-script ordering
-  (preinst/postinst/prerm/postrm), conffile handling,
-  menu/doc registration, and clean upgrade/downgrade paths.
-- dpkg family: mirror `/var/lib/dpkg/{status,info,alternatives,diversions,triggers}`
-  layout, deb822 stanza parsing, conffile md5 semantics, and
-  maintainer-script argument conventions (\$1 = phase).
+SigmaOS engineering baseline: SigmaOS engineering conventions.
+
 Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;
