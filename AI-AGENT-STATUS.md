@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** dpkg-buildflags-compatible build flags query/export tool
 - **Implementation:** Rust crate — 2 source file(s), ~4390 LOC
 - **Language:** rust · **Maturity:** unknown
-- **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** feat: dpkg-buildflags-compatible build flags query/export tool (2026-12-11)
-- **Working tree:** 1 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** chore: upgrade SigmaOS-dpkg-buildflags to component standard (2026-12-14)
+- **Working tree:** clean
 
 ## Connection status
 
