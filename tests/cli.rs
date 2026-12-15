@@ -113,3 +113,33 @@ fn arch_override_changes_flags() {
     // i386 is not in builtin pie list → no-pie specs path differs; just ensure success
     assert!(!s.is_empty());
 }
+
+#[test]
+fn directory_user_config_is_ignored_like_perl() {
+    // Arrange: perl open('<') succeeds on a directory, readline hits EISDIR,
+    // and the unchecked close() means dpkg-buildflags carries on.
+    let root = std::env::temp_dir().join(format!("sigmaos-buildflags-conf-{}", std::process::id()));
+    let home = root.join("home");
+    let cwd = root.join("cwd");
+    let confdir = home.join(".config/dpkg");
+    std::fs::create_dir_all(&confdir).unwrap();
+    std::fs::create_dir_all(confdir.join("buildflags.conf")).unwrap();
+    std::fs::create_dir_all(&cwd).unwrap();
+
+    // Act
+    let out = bin()
+        .arg("--dump")
+        .current_dir(&cwd)
+        .env_clear()
+        .env("PATH", "/usr/bin:/bin")
+        .env("HOME", &home)
+        .output()
+        .unwrap();
+
+    // Assert
+    assert!(out.status.success());
+    assert!(out.stderr.is_empty());
+    assert!(String::from_utf8_lossy(&out.stdout).contains("CFLAGS="));
+
+    std::fs::remove_dir_all(&root).ok();
+}

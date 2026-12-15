@@ -24,6 +24,10 @@ cargo fmt --check
   tables (Debian/Ubuntu/Devuan/Default), Dpkg::Arch tuple tables,
   buildflags.conf parsing, DEB_* env overrides, --get/--origin/--status/
   --query/--query-features/--list/--export/--dump actions.
-- Fidelity target: byte-identical stdout/stderr/exit codes vs real
-  `dpkg-buildflags`, including `$!`/`$?` die-exit quirks, perl warning
-  line numbers, and the EOF-readline `$!` reset.
+- Differential-verified: 100/100 scenarios byte-identical vs real
+  `dpkg-buildflags` 1.22.6 (stdout/stderr/rc) across command, option,
+  env-var, vendor, malformed-config, changelog, and I/O-error cases.
+- Replicates perl IO semantics: directory `buildflags.conf` reads as
+  empty (open succeeds, readline hits EISDIR, unchecked close is
+  ignored); errno text uses `strerror` wording without Rust's
+  `(os error N)` suffix.

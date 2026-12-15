@@ -10,7 +10,7 @@
 use regex::bytes::Regex;
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::ffi::OsStr;
-use std::io::{self, IsTerminal, Write};
+use std::io::{self, BufRead, BufReader, IsTerminal, Write};
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::process::ExitStatusExt;
 use std::path::Path;
@@ -246,7 +246,7 @@ fn errno_str(errno: i32) -> String {
     if errno == 0 {
         return String::new();
     }
-    io::Error::from_raw_os_error(errno).to_string()
+    errno::Errno(errno).to_string()
 }
 
 fn print_out(bytes: &[u8]) {
@@ -1650,15 +1650,29 @@ impl BuildFlags {
         if !Path::new(OsStr::from_bytes(file)).exists() {
             return;
         }
-        let data = match std::fs::read(Path::new(OsStr::from_bytes(file))) {
-            Ok(d) => d,
+        let path = Path::new(OsStr::from_bytes(file));
+        let mut data = Vec::new();
+        match std::fs::File::open(path) {
+            Ok(f) => {
+                let mut rdr = BufReader::new(f);
+                loop {
+                    let mut line = Vec::new();
+                    match rdr.read_until(b'\n', &mut line) {
+                        Ok(0) => break,
+                        Ok(_) => data.extend_from_slice(&line),
+                        // perl readline ends the loop on read errors; the
+                        // later close($fh) result is ignored.
+                        Err(_) => break,
+                    }
+                }
+            }
             Err(e) => {
                 ctx.set_bang(&e);
                 let mut m = b"cannot read ".to_vec();
                 m.extend_from_slice(file);
                 ctx.syserr(&m);
             }
-        };
+        }
         static RE_CONF: LazyLock<Regex> = LazyLock::new(|| {
             Regex::new(r"(?i-u)^(append|prepend|set|strip)\s+(\S+)\s+(\S.*\S)\s*$").unwrap()
         });
