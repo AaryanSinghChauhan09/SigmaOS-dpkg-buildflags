@@ -31,3 +31,7 @@ cargo fmt --check
   empty (open succeeds, readline hits EISDIR, unchecked close is
   ignored); errno text uses `strerror` wording without Rust's
   `(os error N)` suffix.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-buildflags-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
