@@ -1,3 +1,6 @@
+#![forbid(unsafe_code)]
+#![deny(clippy::all)]
+
 use std::ffi::OsString;
 use std::os::unix::ffi::OsStrExt;
 
