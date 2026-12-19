@@ -27,6 +27,16 @@ warning deduplication and line numbers, vendor detection via
 `/etc/dpkg/origins`, `DPKG_ORIGINS_DIR`/`DPKG_DATADIR` overrides, and the
 Ubuntu `debian/changelog` debug-prefix-map path.
 
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`sigmaos-dpkg-buildflags_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS Debian overlay
+(`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The binary
+installs as `/usr/bin/sigmaos-dpkg-buildflags` — never the upstream archive name — so
+it cannot collide with the corresponding Debian package.
+`tests/build-deb.sh` verifies the package. Flags: `--debug`,
+`--output=DIR`, `--version=VER` (default `0.1.0-1` from `Cargo.toml`).
+
 ## See Also
 
 - `SigmaOS-dpkg` — package manager core

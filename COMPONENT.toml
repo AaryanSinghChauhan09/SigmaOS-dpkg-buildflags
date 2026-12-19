@@ -10,4 +10,4 @@ depends_on = []
 
 [maturity]
 level = "stable"
-test_evidence = "cargo test (12 tests); clippy --all-targets -D warnings; fmt --check; 100/100 differential scenarios byte-identical vs dpkg-buildflags 1.22.6"
+test_evidence = "cargo test (12 tests); clippy --all-targets -D warnings; fmt --check; 100/100 differential scenarios byte-identical vs dpkg-buildflags 1.22.6; tests/build-deb.sh PASS"
