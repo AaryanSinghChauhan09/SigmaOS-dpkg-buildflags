@@ -54,6 +54,14 @@ install -m 755 "target/${PROFILE}/sigmaos-dpkg-buildflags" \
 install -m 644 debian/copyright \
         "${STAGE}/usr/share/doc/sigmaos-dpkg-buildflags/copyright"
 
+# changelog.Debian.gz — Debian policy changelog for the overlay package.
+{
+    printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-dpkg-buildflags" "$DEB_VERSION"
+    printf '  * Initial SigmaOS overlay packaging.\n\n'
+    printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
+        "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
+} | gzip -n > "${STAGE}/usr/share/doc/sigmaos-dpkg-buildflags/changelog.Debian.gz"
+
 cat > "${STAGE}/DEBIAN/control" <<EOF
 Package: sigmaos-dpkg-buildflags
 Version: ${DEB_VERSION}
