@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-buildflags-maintenance
-description: Maintain SigmaOS-dpkg-buildflags (system): dpkg-buildflags-compatible build flags query/export tool
+description: "Maintain SigmaOS-dpkg-buildflags (system): dpkg-buildflags-compatible build flags query/export tool"
 ---
 
 # SigmaOS-dpkg-buildflags Maintenance & Parity Skill
