@@ -19,7 +19,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-buildflags` code, tests, manifes
 | **Category** | Package Management |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "dpkg-buildflags" |
 | **Depends on** | None declared |
 
