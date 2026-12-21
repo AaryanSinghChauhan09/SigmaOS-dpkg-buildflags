@@ -25,12 +25,12 @@ Use this skill whenever modifying `SigmaOS-dpkg-buildflags` code, tests, manifes
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Faithful port of dpkg-buildflags 1.22.6 (perl + Dpkg::BuildFlags)
+- **Maturity:** Production-ready for supported option surface
+- **Test Evidence:** 12 cargo tests + 100/100 differential scenarios byte-identical vs real dpkg-buildflags 1.22.6
+- **Next Milestone:** Track upstream dpkg changes; extend coverage if new options land
+- **CI Workflows:** .github/workflows/ci.yml
+- **Git State:** `main` @ 6bde59f clean, pushed
 
 ## 3. Rules & Guidelines
 
