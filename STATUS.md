@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-buildflags
+- Provides:  `dpkg-buildflags`
 depends_on = 
 
 maturity
