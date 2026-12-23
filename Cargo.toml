@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "dpkg-buildflags-compatible build flags query/export tool"
 license = "GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-buildflags"
 
 [[bin]]
 name = "sigmaos-dpkg-buildflags"
