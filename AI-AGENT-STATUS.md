@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-dpkg-buildflags
 - **Description:** dpkg-buildflags-compatible build flags query/export tool
 - **Implementation:** Rust — 3 source file(s), ~4552 LOC + 3 shell script(s), ~134 LOC
-- **Language:** rust · **Maturity:** unknown
+- **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync STATUS.md provides from component contract (2026-12-22)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -25,9 +25,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `unknown`
+- **Declared maturity:** `Stable`
 - **Test evidence:** cargo test (12 tests); clippy --all-targets -D warnings; fmt --check; 100/100 differential scenarios byte-identical vs dpkg-buildflags 1.22.6; tests/build-deb.sh PASS
-- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
