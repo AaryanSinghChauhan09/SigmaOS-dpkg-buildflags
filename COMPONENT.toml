@@ -2,6 +2,7 @@
 name = "SigmaOS-dpkg-buildflags"
 description = "dpkg-buildflags-compatible build flags query/export tool"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 
 [contract]
