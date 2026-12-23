@@ -6,7 +6,7 @@ language = "rust"
 license = "GPL-3.0-or-later"
 
 [contract]
-provides = ["dpkg-buildflags"]
+provides = ["dpkg-buildflags", "sigmaos-dpkg-buildflags"]
 depends_on = []
 
 [maturity]
