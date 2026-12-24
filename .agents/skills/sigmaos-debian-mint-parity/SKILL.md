@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-dpkg-buildflags` (`Package Management & 
 
 - **Debian Benchmark:** Debian `trixie` `dpkg`, `apt` 3.0 EDSP, `deb822` `.sources` with `signed-by=`, `sbuild`, `lintian`, and `SOURCE_DATE_EPOCH`
 - **Linux Mint Benchmark:** Linux Mint `mintupdate` safety levels, `apt-mint` policy pinning, and `mintinstall` curated catalog UX
-- **Contract:** `provides`: `dpkg-buildflags` · `depends_on`: none
+- **Contract:** `provides`: `dpkg-buildflags`, `sigmaos-dpkg-buildflags` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
 
