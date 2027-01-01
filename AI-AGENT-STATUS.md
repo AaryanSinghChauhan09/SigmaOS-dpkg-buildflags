@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-dpkg-buildflags
 - **Description:** dpkg-buildflags-compatible build flags query/export tool
-- **Implementation:** Rust — 3 source file(s), ~4552 LOC + 3 shell script(s), ~134 LOC
+- **Implementation:** Rust — 3 source file(s), ~4552 LOC + 3 shell script(s), ~177 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
 - **Working tree:** clean
 
 ## Connection status
