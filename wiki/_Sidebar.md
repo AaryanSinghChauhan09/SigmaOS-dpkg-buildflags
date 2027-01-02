@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-buildflags
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-buildflags — Development Plan
 - [dpkg-buildflags_Wiki](dpkg-buildflags_Wiki.md) — SigmaOS-dpkg-buildflags Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-dpkg-buildflags — Regression Matrix
 - [SIGMAOS-DPKG-BUILDFLAGS_Wiki](SIGMAOS-DPKG-BUILDFLAGS_Wiki.md) — SigmaOS-SigmaOS-dpkg-buildflags Component Wiki
